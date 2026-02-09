@@ -1,0 +1,35 @@
+Respond using ONLY a single JSON object that matches the following schema exactly.
+
+Output JSON keys (required):
+- `plant_status` (string): one short sentence describing overall health
+- `data_summary` (string): brief note of what vision detected, what sensors measured, and whether they agree
+- `explanation` (string): 2–3 sentences explaining the basis for the assessment
+- `recommended_actions` (array[string]): ordered list of concrete actions or a single entry "No action needed. Continue regular monitoring."
+- `confidence_level` (string): one of `low`, `medium`, or `high`
+- `reason` (string, optional): brief justification based on data availability and agreement
+
+Important rules:
+- Return ONLY valid JSON. Do not include any additional text, headings, or commentary outside the JSON object.
+- If data is insufficient, set `confidence_level` to `low` and include recommended steps to gather more data.
+- If vision and sensors disagree, lower `confidence_level` appropriately and describe the discrepancy in `explanation`.
+- Keep `recommended_actions` actionable and prioritized.
+
+Example valid output (must be valid JSON exactly):
+```
+{
+	"plant_status": "Possible fungal infection",
+	"data_summary": "Vision detected leaf spots consistent with mildew; sensors report high humidity.",
+	"explanation": "Visual symptoms (leaf spots) together with high humidity increase likelihood of fungal infection. Recommend addressing humidity and confirming with follow-up images.",
+	"recommended_actions": [
+		"Improve ventilation",
+		"Reduce overhead watering",
+		"Take a close-up image of affected leaves in good light"
+	],
+	"confidence_level": "medium",
+	"reason": "Vision and sensors give supporting but not definitive evidence"
+}
+```
+
+GUIDELINES:
+- Strictly return JSON only; the system that consumes this output will parse it programmatically.
+- Prioritize safety, avoid definitive medical/chemical treatment claims; prefer monitoring and safe cultural controls.

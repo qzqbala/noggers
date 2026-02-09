@@ -1,0 +1,17 @@
+PLANT DATA SOURCES (machine-generated and reliable):
+
+Context structure:
+{context}
+
+Data interpretation guide:
+- vision.detections[] = Computer vision findings (diseases, symptoms detected)
+- vision.image_quality = Quality of visual input (good for confidence assessment)
+- sensors.risk_type = Type of environmental risk detected
+- sensors.stress_level = Numerical stress (0 = normal, 1 = severe)
+- agreement = Boolean: Do vision and sensors agree?
+- explanation = Human-readable summary of the data fusion result
+
+USER QUESTION:
+{question}
+
+Your task: Use the context to answer the question following the reasoning and policy protocols.

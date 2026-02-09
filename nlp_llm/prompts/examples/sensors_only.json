@@ -1,0 +1,9 @@
+{
+  "name": "sensors_only",
+  "context": {
+    "vision": null,
+    "sensors": {"timestamp": "2026-02-05T00:00:00Z", "stress_level": 0.6, "risk_type": "drought", "explanation": "Low soil moisture"}
+  },
+  "question": "Sensors only: what is the condition and recommended actions?",
+  "answer": {"has_plant_status": true}
+}

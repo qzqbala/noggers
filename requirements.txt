@@ -1,0 +1,14 @@
+torch
+torchvision
+pydantic
+fastapi
+uvicorn
+numpy
+opencv-python
+scikit-learn
+openai
+pillow
+streamlit>=1.28.0
+python-multipart
+pytest
+pytest-cov

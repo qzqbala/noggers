@@ -1,0 +1,11 @@
+{
+  "vision\\data\\raw\\example.jpg": {
+    "detections": [],
+    "model_uncertainty": 0.0,
+    "image_quality": {
+      "level": "poor",
+      "confidence": 0.5285954792089683
+    },
+    "inference_time_s": 0.4921000003814697
+  }
+}

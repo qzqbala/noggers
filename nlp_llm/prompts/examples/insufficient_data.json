@@ -1,0 +1,9 @@
+{
+  "name": "insufficient_data",
+  "context": {
+    "vision": null,
+    "sensors": null
+  },
+  "question": "I only have limited data. How should I proceed?",
+  "answer": {"has_plant_status": false}
+}

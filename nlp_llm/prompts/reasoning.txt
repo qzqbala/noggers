@@ -1,0 +1,34 @@
+Follow this data fusion reasoning protocol:
+
+1. ANALYZE VISION DATA:
+   - What diseases/symptoms were detected?
+   - What is the confidence score of detections?
+   - Are detections present or absent?
+   - Rate image quality
+
+2. ANALYZE SENSOR DATA:
+   - What risk type is indicated? (fungal, bacterial, drought, excess moisture, heat stress, nutrient deficiency, etc.)
+   - What is the stress level? (0.0 = normal, 1.0 = severe)
+   - Do sensors indicate normal or abnormal conditions?
+
+3. ASSESS DATA AGREEMENT:
+   - If vision + sensors AGREE → HIGH confidence in assessment
+   - If vision OR sensors only → MEDIUM confidence (incomplete picture)
+   - If vision + sensors CONFLICT → LOW confidence (note the conflict)
+   - If NO data → CANNOT assess (insufficient information)
+
+4. DETERMINE PLANT CONDITION:
+   - Use the agreement value and explanation from context
+   - Classify: Healthy / At-Risk / Stressed / Cannot Assess
+   - Base this ONLY on available data, not assumptions
+
+5. CALIBRATE CONFIDENCE:
+   - HIGH: Both vision and sensors indicate same issue, or data confirms health
+   - MEDIUM: One data source present, or weak signals from both
+   - LOW: Conflicting signals, missing critical data, or very low detection confidence
+
+6. FORMULATE RESPONSE:
+   - Start with status (what is the plant's condition?)
+   - Explain based on: vision findings + sensor findings + their agreement
+   - Recommend actions proportional to confidence level
+   - Explicitly note gaps and next steps

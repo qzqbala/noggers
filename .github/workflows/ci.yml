@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.11']
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-cov
+
+      - name: Run unit tests
+        run: |
+          pytest tests/ -v --cov=vision --cov=sensors --cov=nlp_llm --cov=common
+
+      - name: Lint with flake8
+        run: |
+          pip install flake8
+          flake8 vision sensors nlp_llm common --max-line-length=120 --ignore=E203,W503
+        continue-on-error: true
+
+      - name: Check imports with isort
+        run: |
+          pip install isort
+          isort --check-only vision sensors nlp_llm common
+        continue-on-error: true
+
+  build-docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Build Docker image
+        run: docker build -t plant-care:latest .
+
+      - name: Run smoke test in container
+        run: |
+          docker run --rm plant-care:latest python -c "
+          from vision.inference.predictor import Predictor
+          from sensors.analysis.rules import evaluate_risk
+          from nlp_llm.mock_client import MockClient
+          print('✓ All imports successful')
+          "

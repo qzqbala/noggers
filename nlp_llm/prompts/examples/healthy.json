@@ -1,0 +1,11 @@
+{
+  "name": "healthy",
+  "context": {
+    "vision": {"detections": [], "model_uncertainty": 0.0, "image_quality": {"level": "good", "confidence": 0.95}},
+    "sensors": {"timestamp": "2026-02-05T00:00:00Z", "stress_level": 0.02, "risk_type": "ok", "explanation": "All sensors normal"}
+  },
+  "question": "Is the plant healthy and any action required?",
+  "answer": {
+    "has_plant_status": true
+  }
+}

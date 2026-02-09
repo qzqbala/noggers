@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: plant-care-api
+    ports:
+      - "8000:8000"
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - .:/app
+    command: uvicorn vision.api.server:app --host 0.0.0.0 --port 8000 --reload
+
+  streamlit:
+    build: .
+    container_name: plant-care-ui
+    ports:
+      - "8501:8501"
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - .:/app
+    command: streamlit run streamlit_app.py --server.port=8501 --server.address=0.0.0.0
+    depends_on:
+      - api
+
+  # Optional: standalone QA runner for testing
+  qa_runner:
+    build: .
+    container_name: plant-care-qa
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - .:/app
+    entrypoint: python run_realistic_qa.py
+    profiles:
+      - qa
